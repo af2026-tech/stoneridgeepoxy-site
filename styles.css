@@ -273,3 +273,11 @@ footer a{color:var(--muted)}
 @media (max-width:420px){.brand b,.brand small{letter-spacing:.5px;font-size:11px}.brand{gap:4px}.brand-logo{height:24px}.top .btn-sand{padding:9px 8px;font-size:10px;letter-spacing:.3px}}
 footer .social{display:flex;gap:14px;align-items:center}footer .social a{display:inline-flex;color:var(--muted)}footer .social a:hover{color:var(--sand)}
 footer .wrap{justify-content:flex-start;column-gap:28px;padding-right:96px}
+/* bigger brand (2026-12-18) */
+.brand{gap:12px}.brand b,.brand small{font-size:20px;letter-spacing:3px}.brand-logo{height:56px}
+.top .wrap{padding-top:8px;padding-bottom:8px}
+footer .legal a{color:var(--muted)}footer .legal a:hover{color:var(--sand)}
+@media (max-width:900px){.brand b,.brand small{font-size:17px;letter-spacing:2px}.brand-logo{height:48px}}
+@media (max-width:480px){.brand{gap:6px}.brand b,.brand small{font-size:13.5px;letter-spacing:1px}.brand-logo{height:40px}}
+@media (max-width:420px){.brand{gap:5px}.brand b,.brand small{font-size:12.5px;letter-spacing:.6px}.brand-logo{height:38px}.top .btn-sand{padding:9px 7px;font-size:10px;letter-spacing:.2px}}
+@media (max-width:400px){.top .rq{display:none}.top .btn-sand{padding:9px 12px;font-size:11px}.brand b,.brand small{font-size:13px}.brand-logo{height:40px}}
