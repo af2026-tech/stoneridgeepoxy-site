@@ -151,6 +151,25 @@
     });
   });
 
+  /* visit + click counter (GoatCounter: free, no cookies, no personal data). Only counts which buttons get used. */
+  function track(name, title) {
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, title: title, event: true }); } catch (e) {}
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a,button') : null;
+    if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('tel:') === 0) track('click-call', 'Tapped the phone number');
+    else if (h.indexOf('mailto:') === 0) track('click-email', 'Tapped the email address');
+    else if (/facebook\.com/.test(h)) track('click-facebook', 'Opened our Facebook');
+    else if (/instagram\.com/.test(h)) track('click-instagram', 'Opened our Instagram');
+    else if (h === '#quote') track('click-quote-button', 'Pressed a quote / estimate button');
+    else if (a.id === 'b-quote') track('click-quote-this-floor', 'Pressed "Quote this floor"');
+    else if (a.id === 'play') track('click-watch-build', 'Pressed "Watch it build"');
+    else if (a.id === 'builder-toggle') track('click-design-floor', 'Opened "Design your floor"');
+    else if (a.id === 'b-finish') track('click-see-finished', 'Pressed "See it finished"');
+  }, true);
+
   /* quote form */
   var form = $('#quote-form');
   if (form) {
@@ -170,7 +189,7 @@
         .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
         .then(function (res) {
           if (!res.ok || String(res.j.success) !== 'true') throw new Error('send failed');
-          form.reset(); msg.className = 'form-msg ok';
+          form.reset(); msg.className = 'form-msg ok'; track('quote-form-sent', 'Sent the quote form');
           msg.textContent = 'Thanks! Your request is in. We’ll be in touch soon to book your free on-site estimate.';
         })
         .catch(function () {
@@ -303,7 +322,7 @@
     $('#guide-fab').addEventListener('click', openGuide);
     $('#guide-x').addEventListener('click', closeGuide);
     log.addEventListener('click', function (e) { var a = e.target.closest('a[data-go]'); if (a) { e.preventDefault(); jump(a.getAttribute('data-go')); } });
-    $('#guide-ask').addEventListener('submit', function (e) { e.preventDefault(); var q = $('#guide-q').value.trim(); if (!q) return; say(q, 'me'); $('#guide-q').value = ''; setTimeout(function () { say(answer(q)); }, 350); });
+    $('#guide-ask').addEventListener('submit', function (e) { e.preventDefault(); var q = $('#guide-q').value.trim(); if (!q) return; say(q, 'me'); track('ridge-question', 'Asked Ridge a question'); $('#guide-q').value = ''; setTimeout(function () { say(answer(q)); }, 350); });
     var seen = false; try { seen = localStorage.getItem('sr_guide') === 'seen'; } catch (e) {}
     var tease = $('#guide-tease');
     tease.addEventListener('click', function () { tease.hidden = true; openGuide(); });
