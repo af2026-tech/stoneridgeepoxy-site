@@ -180,6 +180,7 @@ img,svg{max-width:100%}
 .form-msg.ok{color:#14532d;font-weight:700}
 .form-msg.err{color:#7f1d1d;font-weight:700}
 .small{font-size:12px;color:#5b4c39}
+.form .small a,.form .small a:hover{color:var(--sand-dk);font-weight:600;text-decoration:underline}
 @media (max-width:560px){.form{grid-template-columns:1fr}}
 
 footer .wrap{padding-top:28px;padding-bottom:28px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:13px;color:var(--muted)}
