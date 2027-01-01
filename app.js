@@ -239,7 +239,7 @@
         var bi = $('#ba-before'), ai = $('#ba-after');
         bi.src = before; ai.src = after; bi.hidden = ai.hidden = false; $('#ba').classList.add('has-img');
         sizeBefore();
-        $('#ba-label').textContent = 'STONERIDGE ' + finishLabel().toUpperCase();
+        $('#ba-label').textContent = 'AI ILLUSTRATION';
       } catch (e) {}
     }, 400);
   }
